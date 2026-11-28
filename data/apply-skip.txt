@@ -1,0 +1,8 @@
+# Companies the applying queue never includes (one per line, matched as a whole word in the company name or board URL).
+# Set 2026-11-28 at the user's request.
+Ramp
+Figma
+Duolingo
+Notion
+Stripe
+Google

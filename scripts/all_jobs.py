@@ -414,8 +414,12 @@ jobs.sort(key=lambda r: r['d'] or '0', reverse=True)
 os.makedirs(OUT, exist_ok=True)
 # Leads for the applying agent: scripts/collect.py --import apply_queue.json vets them like any other lead.
 QMIN = int(arg('--queue-min-fit', 60))
+try: _skip = [l.strip() for l in open(os.path.join(R, 'data', 'apply-skip.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
+except Exception: _skip = []
+SKIPCO = re.compile(r'\b(' + '|'.join(re.escape(x) for x in _skip) + r')\b', re.I) if _skip else re.compile(r'(?!x)x')
+skipped_co = lambda j: bool(SKIPCO.search(j['c']) or SKIPCO.search(re.sub(r'^https?://(www\.)?', '', j['u']).split('?')[0].replace('-', ' ').replace('/', ' ').replace('.', ' ')))
 queue = [dict(source='all_jobs', company=j['c'], title=j['t'], location=j['l'], url=j['u'], posted=j['d'], band=j['p'], desc=(j.get('_desc') or '')[:6000])
-         for j in jobs if j['f'] >= QMIN and (j['n'] or j['ch'] or j['r']) and j['s'] != 'JobDataLake']
+         for j in jobs if j['f'] >= QMIN and (j['n'] or j['ch'] or j['r']) and j['s'] != 'JobDataLake' and not skipped_co(j)]
 json.dump(queue, open(os.path.join(OUT, 'apply_queue.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 for j in jobs: j.pop('_desc', None)
 meta = dict(generated=NOW.isoformat(timespec='minutes').replace('+00:00', 'Z'), days=DAYS, total=len(jobs), dated=sum(j['k'] for j in jobs), nyc=sum(j['n'] for j in jobs),
