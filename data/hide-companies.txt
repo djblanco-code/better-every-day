@@ -1,0 +1,2 @@
+# Companies removed from the all-jobs page entirely (and so from the applying queue). One per line, whole-word match on company name or board URL.
+Clera

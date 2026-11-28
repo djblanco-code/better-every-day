@@ -409,6 +409,11 @@ for r in ROWS:
     fit_of(r)
     r.update(v=level(r['t']), n=1 if NYC.search(r['l']) else 0, ch=1 if CHI.search(r['l']) else 0, r=1 if REMOTE.search(r['l']) else 0, h=hashlib.sha1(k.encode()).hexdigest()[:12])
     jobs.append(r)
+try: _hide = [l.strip() for l in open(os.path.join(R, 'data', 'hide-companies.txt'), encoding='utf-8') if l.strip() and not l.startswith('#')]
+except Exception: _hide = []
+if _hide:
+    HIDECO = re.compile(r'\b(' + '|'.join(re.escape(x) for x in _hide) + r')\b', re.I)
+    jobs = [j for j in jobs if not (HIDECO.search(j['c']) or HIDECO.search(re.sub(r'[-/.]', ' ', re.sub(r'^https?://(www\.)?', '', j['u']).split('?')[0])))]
 jobs.sort(key=lambda r: r['d'] or '0', reverse=True)
 
 os.makedirs(OUT, exist_ok=True)

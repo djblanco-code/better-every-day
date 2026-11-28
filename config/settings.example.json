@@ -53,7 +53,7 @@
     "count_equity_toward_comp": false,
     "prestige_note": "One or two sentences on what makes a company worth your time. Used as a judgment gate when a posting lists no pay.",
     "priority_companies": [],
-    "skip_companies": ["Ramp", "Figma", "Duolingo", "Notion", "Stripe", "Google"],
+    "skip_companies": ["Ramp", "Figma", "Duolingo", "Notion", "Stripe", "Google", "Clera"],
     "skip_notes": [
       "Skip any title containing Senior, Staff, Lead, Principal, or Manager."
     ],
